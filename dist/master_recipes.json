@@ -12853,6 +12853,33 @@
                 ]
               },
               {
+                "module": "IPMA",
+                "address": "706-02-01",
+                "notes": "Add +4 to existing nibble 0 value (3 -> 7 on Pro / XLT 311A; Flash is 6 and XLT 312A / Lariat / Platinum are already 7) to enable FeatureCfg_TSRMode (FusionOn). For trucks with factory Nav delete, set 5 (CameraOnlyOn).",
+                "targets": [
+                  {
+                    "mask": "*xxx xxxx xx--",
+                    "community_hex": "7",
+                    "offset_hint": "+4",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "FeatureCfg_TSRMode (FCTSRM)",
+                        "target_state": "FCTSRM FusionOn"
+                      },
+                      {
+                        "bit": 1,
+                        "action": 1,
+                        "feature_name": "FeatureCfg_TSRMode (FCTSRM)",
+                        "target_state": "FCTSRM FusionOn"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "module": "IPC",
                 "address": "720-03-02",
                 "notes": "Add +8 to existing nibble 2 value (4 -> C across all Lightnings) to enable Traffic Sign Recognition in the IPC.",
@@ -12868,6 +12895,27 @@
                         "action": 1,
                         "feature_name": "Traffic Sign Recognition (TSR)",
                         "target_state": "TSR enabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-09-01",
+                "notes": "Add +8 to existing nibble 8 value (1 -> 9 on Pro / XLT 311A; XLT 312A / Lariat / Platinum are already 9) to enable Speed Limit Information Function (SLIF) in the IPC.",
+                "targets": [
+                  {
+                    "mask": "xxxx xxxx *x--",
+                    "community_hex": "9",
+                    "offset_hint": "+8",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Speed Limit Information Function (SLIF)",
+                        "target_state": "SLIF enabled"
                       }
                     ]
                   }
@@ -26249,6 +26297,33 @@
           ]
         },
         {
+          "module": "IPMA",
+          "address": "706-02-01",
+          "notes": "Add +4 to existing nibble 0 value (3 -> 7 on Pro / XLT 311A; Flash is 6 and XLT 312A / Lariat / Platinum are already 7) to enable FeatureCfg_TSRMode (FusionOn). For trucks with factory Nav delete, set 5 (CameraOnlyOn).",
+          "targets": [
+            {
+              "mask": "*xxx xxxx xx--",
+              "community_hex": "7",
+              "offset_hint": "+4",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "FeatureCfg_TSRMode (FCTSRM)",
+                  "target_state": "FCTSRM FusionOn"
+                },
+                {
+                  "bit": 1,
+                  "action": 1,
+                  "feature_name": "FeatureCfg_TSRMode (FCTSRM)",
+                  "target_state": "FCTSRM FusionOn"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "module": "IPC",
           "address": "720-03-02",
           "notes": "Add +8 to existing nibble 2 value (4 -> C across all Lightnings) to enable Traffic Sign Recognition in the IPC.",
@@ -26264,6 +26339,27 @@
                   "action": 1,
                   "feature_name": "Traffic Sign Recognition (TSR)",
                   "target_state": "TSR enabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-09-01",
+          "notes": "Add +8 to existing nibble 8 value (1 -> 9 on Pro / XLT 311A; XLT 312A / Lariat / Platinum are already 9) to enable Speed Limit Information Function (SLIF) in the IPC.",
+          "targets": [
+            {
+              "mask": "xxxx xxxx *x--",
+              "community_hex": "9",
+              "offset_hint": "+8",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Speed Limit Information Function (SLIF)",
+                  "target_state": "SLIF enabled"
                 }
               ]
             }
