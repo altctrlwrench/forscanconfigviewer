@@ -2,12 +2,12 @@
   "version": "1.1.0",
   "generated_at": null,
   "summary": {
-    "total_files": 213,
-    "schema_valid_recipes": 213,
+    "total_files": 214,
+    "schema_valid_recipes": 214,
     "validated_recipes": 1,
-    "unverified_recipes": 212,
+    "unverified_recipes": 213,
     "untested_recipes": 2,
-    "unique_canonical_features": 111,
+    "unique_canonical_features": 112,
     "supported_platforms": [
       "Bronco",
       "Explorer",
@@ -10560,6 +10560,274 @@
                           "FCDPACORV RAPTOR",
                           "FCDPACORV U725",
                           "U725"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "recipe_version": "1.1"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Police Perimeter Alert (Boundary Alert) Enable",
+      "category": "Cameras and Driver Assist",
+      "platforms": {
+        "F-150 Lightning": [
+          {
+            "file": "f150_lightning/police_perimeter_alert_boundary_alert_enable_2022_2025.acwrecipe",
+            "title": "Police Perimeter Alert (Boundary Alert) Enable",
+            "raw_community_title": "Police Perimeter Alert (PPA / Boundary Alert) Enable (2022-2025 F-150 Lightning)",
+            "category": "Cameras and Driver Assist",
+            "platform": "F-150 Lightning",
+            "model_years": "2022-2025",
+            "trim": "All",
+            "validated": false,
+            "status": "experimental",
+            "source_sheet": "2021-2026 F150.xlsx",
+            "notes": "Enables Ford Police Perimeter Alert (internally Boundary Alert / BA) on 2022-2025 F-150 Lightning. CRITICAL: Even 2024-2025 F-150 Lightnings retain the 2021-2023 DDM/PDM layout at 740/741-06-02 (010A 0000 00--), where Boundary Alert is at byte 3 (xxxx xx01 xx--), NOT byte 2 (which is Reserved on Lightning DDM/PDM firmware). Verify your 740-06-02 starts with 010A before writing. Requires BLIS/CTA rear radar hardware and FNV2 IPMA. IPMA 706-02-02 nibble 8 sets factory police 2 front windows (E = Lock + UserMode + Two); nibble 9 changes Lightning default 2 -> 6 to set FCBADM Mid while preserving FCIACCM Preview+CurveControl. Reset APIM after programming if the Sync toggle does not immediately appear.",
+            "steps": [
+              {
+                "module": "IPMA",
+                "address": "706-01-01",
+                "notes": "Enables Boundary Alert in IPMA (OR nibble 5 with 0x4; e.g., 0->4 or 2->6 to preserve CTA and APA).",
+                "targets": [
+                  {
+                    "mask": "xxxx x*xx xx--",
+                    "community_hex": "4",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "ModuleFeatureCfg_BoundaryAlert (MFCBA)",
+                        "aliases": [
+                          "ModuleFeatureCfg_BoundaryAlert",
+                          "ModuleFeatureCfg_1 (MFC)"
+                        ],
+                        "target_state": "MFCBA Enabled",
+                        "state_aliases": [
+                          "MFC Enabled"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPMA",
+                "address": "706-02-02",
+                "notes": "Nibble 8 enables BA Locking, User Mode, and 2 front windows (E = Lock + UserMode + Two). Nibble 9 sets BA Default Sensitivity to Mid (2->6 on Lightning) while preserving IACCMode.",
+                "targets": [
+                  {
+                    "mask": "xxxx xxxx *x--",
+                    "community_hex": "E",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "FeatureCfg_BA_Locking (FCBAL)",
+                        "aliases": [
+                          "FeatureCfg_BA_Locking"
+                        ],
+                        "target_state": "FCBAL Enabled"
+                      },
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "FeatureCfg_BA_UserMode (FCBAUM)",
+                        "aliases": [
+                          "FeatureCfg_BA_UserMode"
+                        ],
+                        "target_state": "FCBAUM Enabled"
+                      },
+                      {
+                        "bit": 1,
+                        "action": 1,
+                        "feature_name": "FeatureCfg_BA_Windows (FCBAW)",
+                        "aliases": [
+                          "FeatureCfg_BA_Windows"
+                        ],
+                        "target_state": "FCBAW Two"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 0,
+                        "feature_name": "FeatureCfg_BA_Windows (FCBAW)",
+                        "aliases": [
+                          "FeatureCfg_BA_Windows"
+                        ],
+                        "target_state": "FCBAW Two"
+                      }
+                    ]
+                  },
+                  {
+                    "mask": "xxxx xxxx x*--",
+                    "community_hex": "6",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 0,
+                        "feature_name": "FeatureCfg_BA_DefaultMode (FCBADM)",
+                        "aliases": [
+                          "FeatureCfg_BA_DefaultMode"
+                        ],
+                        "target_state": "FCBADM Mid",
+                        "state_aliases": [
+                          "Mid"
+                        ]
+                      },
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "FeatureCfg_BA_DefaultMode (FCBADM)",
+                        "aliases": [
+                          "FeatureCfg_BA_DefaultMode"
+                        ],
+                        "target_state": "FCBADM Mid",
+                        "state_aliases": [
+                          "Mid"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "BCM",
+                "address": "726-74-02",
+                "notes": "Master Boundary Alert enable in Body Control Module.",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "1",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "Boundary_Alert_Enable_Disable_Cfg (BAEDC)",
+                        "aliases": [
+                          "Boundary_Alert_Enable_Disable_Cfg"
+                        ],
+                        "target_state": "BAEDC ENABLED"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "DDM",
+                "address": "740-06-02",
+                "notes": "Enables automatic driver window roll-up on Boundary Alert (Lightning DDM layout, 010A 0000 00-- -> 010A 0001 00--).",
+                "targets": [
+                  {
+                    "mask": "xxxx xx*x xx--",
+                    "community_hex": "0",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "1",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "Boundary Alert",
+                        "aliases": [
+                          "Boundary_Alert_Cfg (BAC)",
+                          "Boundary_Alert_Cfg"
+                        ],
+                        "target_state": "enabled",
+                        "state_aliases": [
+                          "BAC ENABLED"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "PDM",
+                "address": "741-06-02",
+                "notes": "Enables automatic passenger window roll-up on Boundary Alert (Lightning PDM layout, 010A 0000 00-- -> 010A 0001 00--).",
+                "targets": [
+                  {
+                    "mask": "xxxx xx*x xx--",
+                    "community_hex": "0",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "1",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "Boundary Alert",
+                        "aliases": [
+                          "Boundary_Alert_Cfg (BAC)",
+                          "Boundary_Alert_Cfg"
+                        ],
+                        "target_state": "enabled",
+                        "state_aliases": [
+                          "BAC ENABLED"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "APIM",
+                "address": "7D0-01-03",
+                "notes": "Enables Boundary Alert HMI/controls in Sync 4 (OR nibble 0 with 0x8; e.g., 5->D on Pro/XLT/Flash, 7->F on Lariat/Platinum).",
+                "targets": [
+                  {
+                    "mask": "*xxx xxxx xx--",
+                    "community_hex": "D",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Boundary Alert (BA)",
+                        "aliases": [
+                          "Boundary Alert"
+                        ],
+                        "target_state": "BA Enabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-10-01",
+                "notes": "Enables Boundary Alert cluster alerts/menu in IPC (OR nibble 4 with 0x4; e.g., 0->4).",
+                "targets": [
+                  {
+                    "mask": "xxxx *xxx xx--",
+                    "community_hex": "4",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "Boundary Alert (BA)",
+                        "aliases": [
+                          "Boundary Alert"
+                        ],
+                        "target_state": "BA enabled",
+                        "state_aliases": [
+                          "BA Enabled"
                         ]
                       }
                     ]
@@ -25890,6 +26158,266 @@
                   "state_aliases": [
                     "MFC AUTOFOLD_2/auto foldable mirror for lincoln vehicles",
                     "Lincoln,"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "recipe_version": "1.1"
+    },
+    {
+      "file": "f150_lightning/police_perimeter_alert_boundary_alert_enable_2022_2025.acwrecipe",
+      "title": "Police Perimeter Alert (Boundary Alert) Enable",
+      "raw_community_title": "Police Perimeter Alert (PPA / Boundary Alert) Enable (2022-2025 F-150 Lightning)",
+      "category": "Cameras and Driver Assist",
+      "platform": "F-150 Lightning",
+      "model_years": "2022-2025",
+      "trim": "All",
+      "validated": false,
+      "status": "experimental",
+      "source_sheet": "2021-2026 F150.xlsx",
+      "notes": "Enables Ford Police Perimeter Alert (internally Boundary Alert / BA) on 2022-2025 F-150 Lightning. CRITICAL: Even 2024-2025 F-150 Lightnings retain the 2021-2023 DDM/PDM layout at 740/741-06-02 (010A 0000 00--), where Boundary Alert is at byte 3 (xxxx xx01 xx--), NOT byte 2 (which is Reserved on Lightning DDM/PDM firmware). Verify your 740-06-02 starts with 010A before writing. Requires BLIS/CTA rear radar hardware and FNV2 IPMA. IPMA 706-02-02 nibble 8 sets factory police 2 front windows (E = Lock + UserMode + Two); nibble 9 changes Lightning default 2 -> 6 to set FCBADM Mid while preserving FCIACCM Preview+CurveControl. Reset APIM after programming if the Sync toggle does not immediately appear.",
+      "steps": [
+        {
+          "module": "IPMA",
+          "address": "706-01-01",
+          "notes": "Enables Boundary Alert in IPMA (OR nibble 5 with 0x4; e.g., 0->4 or 2->6 to preserve CTA and APA).",
+          "targets": [
+            {
+              "mask": "xxxx x*xx xx--",
+              "community_hex": "4",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "ModuleFeatureCfg_BoundaryAlert (MFCBA)",
+                  "aliases": [
+                    "ModuleFeatureCfg_BoundaryAlert",
+                    "ModuleFeatureCfg_1 (MFC)"
+                  ],
+                  "target_state": "MFCBA Enabled",
+                  "state_aliases": [
+                    "MFC Enabled"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPMA",
+          "address": "706-02-02",
+          "notes": "Nibble 8 enables BA Locking, User Mode, and 2 front windows (E = Lock + UserMode + Two). Nibble 9 sets BA Default Sensitivity to Mid (2->6 on Lightning) while preserving IACCMode.",
+          "targets": [
+            {
+              "mask": "xxxx xxxx *x--",
+              "community_hex": "E",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "FeatureCfg_BA_Locking (FCBAL)",
+                  "aliases": [
+                    "FeatureCfg_BA_Locking"
+                  ],
+                  "target_state": "FCBAL Enabled"
+                },
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "FeatureCfg_BA_UserMode (FCBAUM)",
+                  "aliases": [
+                    "FeatureCfg_BA_UserMode"
+                  ],
+                  "target_state": "FCBAUM Enabled"
+                },
+                {
+                  "bit": 1,
+                  "action": 1,
+                  "feature_name": "FeatureCfg_BA_Windows (FCBAW)",
+                  "aliases": [
+                    "FeatureCfg_BA_Windows"
+                  ],
+                  "target_state": "FCBAW Two"
+                },
+                {
+                  "bit": 0,
+                  "action": 0,
+                  "feature_name": "FeatureCfg_BA_Windows (FCBAW)",
+                  "aliases": [
+                    "FeatureCfg_BA_Windows"
+                  ],
+                  "target_state": "FCBAW Two"
+                }
+              ]
+            },
+            {
+              "mask": "xxxx xxxx x*--",
+              "community_hex": "6",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 0,
+                  "feature_name": "FeatureCfg_BA_DefaultMode (FCBADM)",
+                  "aliases": [
+                    "FeatureCfg_BA_DefaultMode"
+                  ],
+                  "target_state": "FCBADM Mid",
+                  "state_aliases": [
+                    "Mid"
+                  ]
+                },
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "FeatureCfg_BA_DefaultMode (FCBADM)",
+                  "aliases": [
+                    "FeatureCfg_BA_DefaultMode"
+                  ],
+                  "target_state": "FCBADM Mid",
+                  "state_aliases": [
+                    "Mid"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "BCM",
+          "address": "726-74-02",
+          "notes": "Master Boundary Alert enable in Body Control Module.",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "1",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "Boundary_Alert_Enable_Disable_Cfg (BAEDC)",
+                  "aliases": [
+                    "Boundary_Alert_Enable_Disable_Cfg"
+                  ],
+                  "target_state": "BAEDC ENABLED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "DDM",
+          "address": "740-06-02",
+          "notes": "Enables automatic driver window roll-up on Boundary Alert (Lightning DDM layout, 010A 0000 00-- -> 010A 0001 00--).",
+          "targets": [
+            {
+              "mask": "xxxx xx*x xx--",
+              "community_hex": "0",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "1",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "Boundary Alert",
+                  "aliases": [
+                    "Boundary_Alert_Cfg (BAC)",
+                    "Boundary_Alert_Cfg"
+                  ],
+                  "target_state": "enabled",
+                  "state_aliases": [
+                    "BAC ENABLED"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "PDM",
+          "address": "741-06-02",
+          "notes": "Enables automatic passenger window roll-up on Boundary Alert (Lightning PDM layout, 010A 0000 00-- -> 010A 0001 00--).",
+          "targets": [
+            {
+              "mask": "xxxx xx*x xx--",
+              "community_hex": "0",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "1",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "Boundary Alert",
+                  "aliases": [
+                    "Boundary_Alert_Cfg (BAC)",
+                    "Boundary_Alert_Cfg"
+                  ],
+                  "target_state": "enabled",
+                  "state_aliases": [
+                    "BAC ENABLED"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "APIM",
+          "address": "7D0-01-03",
+          "notes": "Enables Boundary Alert HMI/controls in Sync 4 (OR nibble 0 with 0x8; e.g., 5->D on Pro/XLT/Flash, 7->F on Lariat/Platinum).",
+          "targets": [
+            {
+              "mask": "*xxx xxxx xx--",
+              "community_hex": "D",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Boundary Alert (BA)",
+                  "aliases": [
+                    "Boundary Alert"
+                  ],
+                  "target_state": "BA Enabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-10-01",
+          "notes": "Enables Boundary Alert cluster alerts/menu in IPC (OR nibble 4 with 0x4; e.g., 0->4).",
+          "targets": [
+            {
+              "mask": "xxxx *xxx xx--",
+              "community_hex": "4",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "Boundary Alert (BA)",
+                  "aliases": [
+                    "Boundary Alert"
+                  ],
+                  "target_state": "BA enabled",
+                  "state_aliases": [
+                    "BA Enabled"
                   ]
                 }
               ]
