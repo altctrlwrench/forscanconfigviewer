@@ -1,0 +1,139 @@
+title: Police Perimeter Alert (Boundary Alert) Enable
+raw_community_title: Police Perimeter Alert (PPA / Boundary Alert) Enable (2025-2026 Explorer)
+category: Cameras and Driver Assist
+platform: Explorer
+model_years: 2025-2026
+trim: All
+source_sheet: 2025-2026 Explorer.xlsx
+validated: false
+status: experimental
+notes: >-
+  Enables Ford Police Perimeter Alert (internally Boundary Alert / BA) on 2025-2026 Explorer (FNV2 /
+  Ford Digital Experience), verified against 2025-2026 Explorer Police Interceptor Utility AsBuilt
+  data. Requires BLIS/CTA rear radar hardware and FNV2 IPMA. Note that 2025-2026 Explorer uses FDE
+  without a separate 720 IPC module, so the HMI enable is solely in APIM 7D0-01-03. IPMA 706-02-02
+  nibble 8 sets factory PIU 2 front windows (E = Lock + UserMode + Two); change bit 0 to 1 (F = Four)
+  only if all four windows support one-touch auto-up. Reset APIM after programming if the menu
+  toggle does not immediately appear.
+steps:
+- module: IPMA
+  address: 706-01-01
+  notes: Enables Boundary Alert in IPMA (OR nibble 5 with 0x4 to preserve CTA and APA settings).
+  targets:
+  - mask: xxxx x*xx xx--
+    community_hex: '4'
+    type: discrete
+    bits:
+    - bit: 2
+      action: 1
+      feature_name: ModuleFeatureCfg_BoundaryAlert (MFCBA)
+      aliases:
+      - ModuleFeatureCfg_BoundaryAlert
+      target_state: MFCBA Enabled
+- module: IPMA
+  address: 706-02-02
+  notes: >-
+    Nibble 8 enables BA Locking, User Mode, and 2 front windows (E = factory PIU; use F for 4
+    windows). Nibble 9 sets BA Default Sensitivity to Mid while preserving IACCMode in bits 1-0.
+  targets:
+  - mask: xxxx xxxx *x--
+    community_hex: 'E'
+    type: discrete
+    bits:
+    - bit: 3
+      action: 1
+      feature_name: FeatureCfg_BA_Locking (FCBAL)
+      aliases:
+      - FeatureCfg_BA_Locking
+      target_state: FCBAL Enabled
+    - bit: 2
+      action: 1
+      feature_name: FeatureCfg_BA_UserMode (FCBAUM)
+      aliases:
+      - FeatureCfg_BA_UserMode
+      target_state: FCBAUM Enabled
+    - bit: 1
+      action: 1
+      feature_name: FeatureCfg_BA_Windows (FCBAW)
+      aliases:
+      - FeatureCfg_BA_Windows
+      target_state: FCBAW Two
+    - bit: 0
+      action: 0
+      feature_name: FeatureCfg_BA_Windows (FCBAW)
+      aliases:
+      - FeatureCfg_BA_Windows
+      target_state: FCBAW Two
+  - mask: xxxx xxxx x*--
+    community_hex: '6'
+    type: discrete
+    bits:
+    - bit: 3
+      action: 0
+      feature_name: FeatureCfg_BA_DefaultMode (FCBADM)
+      aliases:
+      - FeatureCfg_BA_DefaultMode
+      target_state: FCBADM Mid
+    - bit: 2
+      action: 1
+      feature_name: FeatureCfg_BA_DefaultMode (FCBADM)
+      aliases:
+      - FeatureCfg_BA_DefaultMode
+      target_state: FCBADM Mid
+- module: BCM
+  address: 726-74-02
+  notes: Master Boundary Alert enable in Body Control Module.
+  targets:
+  - mask: xxxx xxx* xx--
+    community_hex: '1'
+    type: discrete
+    bits:
+    - bit: 0
+      action: 1
+      feature_name: Boundary_Alert_Enable_Disable_Cfg (BAEDC)
+      aliases:
+      - Boundary_Alert_Enable_Disable_Cfg
+      target_state: BAEDC ENABLED
+- module: DDM
+  address: 740-06-02
+  notes: Enables automatic driver window roll-up on Boundary Alert (2025-2026 Explorer DDM layout).
+  targets:
+  - mask: xxxx x*xx xx--
+    community_hex: '1'
+    type: discrete
+    bits:
+    - bit: 0
+      action: 1
+      feature_name: Boundary_Alert_Cfg (BAC)
+      aliases:
+      - Boundary_Alert_Cfg
+      target_state: BAC ENABLED
+- module: PDM
+  address: 741-06-02
+  notes: Enables automatic passenger window roll-up on Boundary Alert (2025-2026 Explorer PDM layout).
+  targets:
+  - mask: xxxx x*xx xx--
+    community_hex: '1'
+    type: discrete
+    bits:
+    - bit: 0
+      action: 1
+      feature_name: Boundary_Alert_Cfg (BAC)
+      aliases:
+      - Boundary_Alert_Cfg
+      target_state: BAC ENABLED
+- module: APIM
+  address: 7D0-01-03
+  notes: Enables Boundary Alert HMI/controls in Ford Digital Experience (OR nibble 0 with 0x8; e.g., 5->D or 7->F).
+  targets:
+  - mask: '*xxx xxxx xx--'
+    community_hex: 'D'
+    type: discrete
+    bits:
+    - bit: 3
+      action: 1
+      feature_name: Boundary Alert (BA)
+      aliases:
+      - Boundary Alert
+      target_state: BA Enabled
+recipe_version: '1.1'
