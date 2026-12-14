@@ -7,7 +7,7 @@
     "validated_recipes": 1,
     "unverified_recipes": 216,
     "untested_recipes": 2,
-    "unique_canonical_features": 112,
+    "unique_canonical_features": 111,
     "supported_platforms": [
       "Bronco",
       "Explorer",
@@ -367,6 +367,42 @@
       "title": "30 Minute Vehicle Power Down Timer Disable",
       "category": "Powertrain and Drivetrain",
       "platforms": {
+        "F-150": [
+          {
+            "file": "f150/auto_engine_idle_shutdown_aeis_30_minute_timer_disable_2021_2026.acwrecipe",
+            "title": "30 Minute Vehicle Power Down Timer Disable",
+            "raw_community_title": "Disable Auto Engine Idle Shutdown of 30 mins",
+            "category": "Convenience and Electrical",
+            "platform": "F-150",
+            "model_years": "2021-2026",
+            "trim": "All",
+            "status": "reviewed_untested",
+            "source_sheet": "2021-2026 F150.xlsx",
+            "notes": "subtract 8 from your default value (if default is F, change to 7)",
+            "steps": [
+              {
+                "module": "IPC",
+                "address": "720-01-01",
+                "notes": "subtract 8 from your default value (if default is F, change to 7)",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 0,
+                        "feature_name": "AEIS With Override (AEISWO)",
+                        "target_state": "AEISWO disabled"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "recipe_version": "1.1"
+          }
+        ],
         "F-150 Lightning": [
           {
             "file": "f150_lightning/vehicle_power_down_30_minute_timer_disable_2022_2026.acwrecipe",
@@ -807,48 +843,6 @@
                     "mask": "xx** **xx xx--",
                     "type": "continuous",
                     "user_input": "required"
-                  }
-                ]
-              }
-            ],
-            "recipe_version": "1.1"
-          }
-        ]
-      }
-    },
-    {
-      "title": "Auto Engine Idle Shutdown (AEIS) 30-Minute Timer Disable",
-      "category": "Convenience and Electrical",
-      "platforms": {
-        "F-150": [
-          {
-            "file": "f150/auto_engine_idle_shutdown_aeis_30_minute_timer_disable_2021_2026.acwrecipe",
-            "title": "Auto Engine Idle Shutdown (AEIS) 30-Minute Timer Disable",
-            "raw_community_title": "Disable Auto Engine Idle Shutdown of 30 mins",
-            "category": "Convenience and Electrical",
-            "platform": "F-150",
-            "model_years": "2021-2026",
-            "trim": "All",
-            "status": "reviewed_untested",
-            "source_sheet": "2021-2026 F150.xlsx",
-            "notes": "subtract 8 from your default value (if default is F, change to 7)",
-            "steps": [
-              {
-                "module": "IPC",
-                "address": "720-01-01",
-                "notes": "subtract 8 from your default value (if default is F, change to 7)",
-                "targets": [
-                  {
-                    "mask": "x*xx xxxx xx--",
-                    "type": "discrete",
-                    "bits": [
-                      {
-                        "bit": 3,
-                        "action": 0,
-                        "feature_name": "AEIS With Override (AEISWO)",
-                        "target_state": "AEISWO disabled"
-                      }
-                    ]
                   }
                 ]
               }
@@ -20700,7 +20694,7 @@
     },
     {
       "file": "f150/auto_engine_idle_shutdown_aeis_30_minute_timer_disable_2021_2026.acwrecipe",
-      "title": "Auto Engine Idle Shutdown (AEIS) 30-Minute Timer Disable",
+      "title": "30 Minute Vehicle Power Down Timer Disable",
       "raw_community_title": "Disable Auto Engine Idle Shutdown of 30 mins",
       "category": "Convenience and Electrical",
       "platform": "F-150",
