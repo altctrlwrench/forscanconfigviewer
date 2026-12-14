@@ -478,6 +478,53 @@
       }
     },
     {
+      "title": "30 Minute Vehicle Power Down Timer Disable (APIM)",
+      "category": "General",
+      "platforms": {
+        "Explorer": [
+          {
+            "file": "explorer/auto_engine_idle_shutdown_aeis_30_minute_timer_disable_sync_apim_2020_2026.acwrecipe",
+            "title": "30 Minute Vehicle Power Down Timer Disable (APIM)",
+            "raw_community_title": "Disable Auto Idle Shutdown of 30 minutes - \nDisables auto shutoff after 30 minutes of idling.",
+            "category": "General",
+            "platform": "Explorer",
+            "model_years": "2020-2026",
+            "trim": "All",
+            "status": "reviewed_untested",
+            "source_sheet": "2020-2024 Explorer.xlsx",
+            "notes": "Change 6 to E",
+            "steps": [
+              {
+                "module": "APIM",
+                "address": "7D0-09-01",
+                "targets": [
+                  {
+                    "mask": "*xxx xxxx xx--",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "AEIS Without Override (AEISWO)",
+                        "target_state": "Enabled",
+                        "aliases": [
+                          "Auto Engine Idle Shutdown (AEIS) Without Override (AEISWO)"
+                        ],
+                        "state_aliases": [
+                          "AEISWO Enabled"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "recipe_version": "1.1"
+          }
+        ]
+      }
+    },
+    {
       "title": "360 Degree Camera View Display Sizing Fix",
       "category": "Cameras and ADAS",
       "platforms": {
@@ -880,53 +927,6 @@
                     "mask": "xx** **xx xx--",
                     "type": "continuous",
                     "user_input": "required"
-                  }
-                ]
-              }
-            ],
-            "recipe_version": "1.1"
-          }
-        ]
-      }
-    },
-    {
-      "title": "Auto Engine Idle Shutdown (AEIS) 30-Minute Timer Disable (Sync APIM)",
-      "category": "General",
-      "platforms": {
-        "Explorer": [
-          {
-            "file": "explorer/auto_engine_idle_shutdown_aeis_30_minute_timer_disable_sync_apim_2020_2026.acwrecipe",
-            "title": "Auto Engine Idle Shutdown (AEIS) 30-Minute Timer Disable (Sync APIM)",
-            "raw_community_title": "Disable Auto Idle Shutdown of 30 minutes - \nDisables auto shutoff after 30 minutes of idling.",
-            "category": "General",
-            "platform": "Explorer",
-            "model_years": "2020-2026",
-            "trim": "All",
-            "status": "reviewed_untested",
-            "source_sheet": "2020-2024 Explorer.xlsx",
-            "notes": "Change 6 to E",
-            "steps": [
-              {
-                "module": "APIM",
-                "address": "7D0-09-01",
-                "targets": [
-                  {
-                    "mask": "*xxx xxxx xx--",
-                    "type": "discrete",
-                    "bits": [
-                      {
-                        "bit": 3,
-                        "action": 1,
-                        "feature_name": "AEIS Without Override (AEISWO)",
-                        "target_state": "Enabled",
-                        "aliases": [
-                          "Auto Engine Idle Shutdown (AEIS) Without Override (AEISWO)"
-                        ],
-                        "state_aliases": [
-                          "AEISWO Enabled"
-                        ]
-                      }
-                    ]
                   }
                 ]
               }
@@ -19137,7 +19137,7 @@
     },
     {
       "file": "explorer/auto_engine_idle_shutdown_aeis_30_minute_timer_disable_sync_apim_2020_2026.acwrecipe",
-      "title": "Auto Engine Idle Shutdown (AEIS) 30-Minute Timer Disable (Sync APIM)",
+      "title": "30 Minute Vehicle Power Down Timer Disable (APIM)",
       "raw_community_title": "Disable Auto Idle Shutdown of 30 minutes - \nDisables auto shutoff after 30 minutes of idling.",
       "category": "General",
       "platform": "Explorer",
