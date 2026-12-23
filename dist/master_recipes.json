@@ -2,17 +2,18 @@
   "version": "1.1.0",
   "generated_at": null,
   "summary": {
-    "total_files": 217,
-    "schema_valid_recipes": 217,
+    "total_files": 218,
+    "schema_valid_recipes": 218,
     "validated_recipes": 1,
-    "unverified_recipes": 216,
+    "unverified_recipes": 217,
     "untested_recipes": 2,
-    "unique_canonical_features": 110,
+    "unique_canonical_features": 111,
     "supported_platforms": [
       "Bronco",
       "Explorer",
       "F-150",
       "F-150 Lightning",
+      "Maverick",
       "Mustang",
       "Ranger (6G)",
       "Super Duty"
@@ -9164,6 +9165,66 @@
                     "mask": "*xxx xxxx xx--",
                     "type": "continuous",
                     "user_input": "required"
+                  }
+                ]
+              }
+            ],
+            "recipe_version": "1.1"
+          }
+        ]
+      }
+    },
+    {
+      "title": "High Beam Ramping Enable",
+      "category": "Lighting",
+      "platforms": {
+        "Maverick": [
+          {
+            "file": "maverick/high_beam_ramping_enable_2022_2027.acwrecipe",
+            "title": "High Beam Ramping Enable",
+            "raw_community_title": "High Beam Ramping",
+            "category": "Lighting",
+            "platform": "Maverick",
+            "model_years": "2022-2027",
+            "trim": "All",
+            "validated": false,
+            "source_sheet": "livinitup_maverick_23.xlsx, livinitup_maverick_25.xlsx, livinitup_maverick_26.xlsx, livinitup_maverick_27.xlsx",
+            "notes": "Enables Auto High Beam Control (AHBC) ramping permission in the BCM so high beams ramp smoothly instead of switching abruptly. Reported by the community for 2022-2024 Maverick (example: 726-11-03 2002 0303 3099 -> 2012 0303 30A9). Verified identical parameter, address, mask, and states in livinitup_maverick_23, 25, 26, and 27 workbooks (2022-2024 is represented by maverick_23; 2025-2027 are spreadsheet-verified and still need on-vehicle confirmation). AHBCRPC is a 2-bit enum in bits 0-1 of nibble 2 (0=NOT_ALLOWED, 1=ALLOWED, 2=UNKNOWN); setting bit 1 to 0 and bit 0 to 1 safely transitions 0, 1, or 2 to ALLOWED without touching upper bits 2-3. Surrounding AHBC ramping step parameters in 726-11-01/02/03 are also identical across all four workbooks.",
+            "steps": [
+              {
+                "module": "BCM",
+                "address": "726-11-03",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "1",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "AHBC_RampingPermission_Cfg (AHBCRPC)",
+                        "aliases": [
+                          "AHBC_RampingPermission_Cfg"
+                        ],
+                        "target_state": "AHBCRPC ALLOWED",
+                        "state_aliases": [
+                          "ALLOWED"
+                        ]
+                      },
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "AHBC_RampingPermission_Cfg (AHBCRPC)",
+                        "aliases": [
+                          "AHBC_RampingPermission_Cfg"
+                        ],
+                        "target_state": "AHBCRPC ALLOWED",
+                        "state_aliases": [
+                          "ALLOWED"
+                        ]
+                      }
+                    ]
                   }
                 ]
               }
@@ -29149,6 +29210,58 @@
                   "action": 1,
                   "feature_name": "Approach Detection Control Function (ADCF)",
                   "target_state": "ADCF Enabled"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "recipe_version": "1.1"
+    },
+    {
+      "file": "maverick/high_beam_ramping_enable_2022_2027.acwrecipe",
+      "title": "High Beam Ramping Enable",
+      "raw_community_title": "High Beam Ramping",
+      "category": "Lighting",
+      "platform": "Maverick",
+      "model_years": "2022-2027",
+      "trim": "All",
+      "validated": false,
+      "source_sheet": "livinitup_maverick_23.xlsx, livinitup_maverick_25.xlsx, livinitup_maverick_26.xlsx, livinitup_maverick_27.xlsx",
+      "notes": "Enables Auto High Beam Control (AHBC) ramping permission in the BCM so high beams ramp smoothly instead of switching abruptly. Reported by the community for 2022-2024 Maverick (example: 726-11-03 2002 0303 3099 -> 2012 0303 30A9). Verified identical parameter, address, mask, and states in livinitup_maverick_23, 25, 26, and 27 workbooks (2022-2024 is represented by maverick_23; 2025-2027 are spreadsheet-verified and still need on-vehicle confirmation). AHBCRPC is a 2-bit enum in bits 0-1 of nibble 2 (0=NOT_ALLOWED, 1=ALLOWED, 2=UNKNOWN); setting bit 1 to 0 and bit 0 to 1 safely transitions 0, 1, or 2 to ALLOWED without touching upper bits 2-3. Surrounding AHBC ramping step parameters in 726-11-01/02/03 are also identical across all four workbooks.",
+      "steps": [
+        {
+          "module": "BCM",
+          "address": "726-11-03",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "1",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "AHBC_RampingPermission_Cfg (AHBCRPC)",
+                  "aliases": [
+                    "AHBC_RampingPermission_Cfg"
+                  ],
+                  "target_state": "AHBCRPC ALLOWED",
+                  "state_aliases": [
+                    "ALLOWED"
+                  ]
+                },
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "AHBC_RampingPermission_Cfg (AHBCRPC)",
+                  "aliases": [
+                    "AHBC_RampingPermission_Cfg"
+                  ],
+                  "target_state": "AHBCRPC ALLOWED",
+                  "state_aliases": [
+                    "ALLOWED"
+                  ]
                 }
               ]
             }
