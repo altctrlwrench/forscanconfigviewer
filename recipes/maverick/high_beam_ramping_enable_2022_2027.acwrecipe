@@ -5,7 +5,7 @@ platform: Maverick
 model_years: 2022-2027
 trim: All
 source_sheet: livinitup_maverick_23.xlsx, livinitup_maverick_25.xlsx, livinitup_maverick_26.xlsx, livinitup_maverick_27.xlsx
-validated: false
+validated: true
 notes: >-
   Enables Auto High Beam Control (AHBC) ramping permission in the BCM so high
   beams ramp smoothly instead of switching abruptly. Reported by the community
