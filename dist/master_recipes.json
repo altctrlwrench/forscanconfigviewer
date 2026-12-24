@@ -2,11 +2,11 @@
   "version": "1.1.0",
   "generated_at": null,
   "summary": {
-    "total_files": 218,
-    "schema_valid_recipes": 218,
+    "total_files": 222,
+    "schema_valid_recipes": 222,
     "validated_recipes": 2,
-    "unverified_recipes": 216,
-    "untested_recipes": 2,
+    "unverified_recipes": 220,
+    "untested_recipes": 6,
     "unique_canonical_features": 111,
     "supported_platforms": [
       "Bronco",
@@ -7050,6 +7050,896 @@
       "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
       "category": "Lighting",
       "platforms": {
+        "F-150": [
+          {
+            "file": "f150/glare_free_matrix_high_beams_adaptive_driving_beam_2021_2023_long_bed.acwrecipe",
+            "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
+            "raw_community_title": "Glare Free Menu (replaces Auto High Beam in APIM)",
+            "category": "Lighting",
+            "platform": "F-150",
+            "model_years": "2021-2023",
+            "trim": "Long Bed, No Onboard Scales / CCD",
+            "validated": false,
+            "status": "untested",
+            "source_sheet": "2021-2026 F150.xlsx",
+            "notes": "APPLY WITH CAUTION. Enables Glare-Free / Adaptive Driving Beam high beams on the gas F-150 and replaces the Auto High Beam option in the APIM menu. Reset the APIM in FORScan after making these changes. Expected to apply to 2021-2023 trucks only (not 2024+, where the HCM layout has no High Beam Handling or CRC bytes at these addresses). Forum reports note that Ford module updates can cause issues such as unsmooth dynamic bending after enabling this mod. All three HCM steps (734-01-01, 734-01-02, 734-01-04) must be entered as exact values; AsBuiltPro's built-in 734-11-01 CRC calculator only covers the NL1B HCM (Lightning / Mustang S650), so use the 734-01-04 CRC pair for your bed length and scales / CCD option - this file is for: Long Bed, No Onboard Scales / CCD. Ensure no checksum DTCs are set for the HCM afterwards.",
+            "steps": [
+              {
+                "module": "APIM",
+                "address": "7D0-09-01",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "community_hex": "1",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "Auto High Beam Control Function (AHBCF)",
+                        "target_state": "AHBCF Disabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "APIM",
+                "address": "7D0-09-03",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "C",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Auto High Beam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      },
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "Auto High Beam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPMA",
+                "address": "706-01-01",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "9",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                        "target_state": "MFCHB GFHB_ADB",
+                        "state_aliases": [
+                          "MFCHB GFHB"
+                        ]
+                      },
+                      {
+                        "bit": 2,
+                        "action": 0,
+                        "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                        "target_state": "MFCHB GFHB_ADB",
+                        "state_aliases": [
+                          "MFCHB GFHB"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "SCCM",
+                "address": "724-04-01",
+                "targets": [
+                  {
+                    "mask": "xxx* xxxx xx--",
+                    "community_hex": "4",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      },
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 0,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-01-01",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "8",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Adaptive Head Lamps Control Function (AHLCF)",
+                        "target_state": "AHLCF enabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-10-01",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "3",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 1,
+                        "feature_name": "AutoHighBeam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "AutoHighBeam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-01",
+                "notes": "Highbeam Ramping = 01 (available). Enter the exact byte value 01.",
+                "targets": [
+                  {
+                    "mask": "xxxx xx*x xx--",
+                    "community_hex": "0",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "1",
+                    "type": "discrete"
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-02",
+                "notes": "High Beam Handling = 03 (Adaptive Driving Beam/Dynamic Bending Combined Hardware). Enter the exact nibble value 3.",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "community_hex": "3",
+                    "type": "discrete"
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-04",
+                "notes": "CRC_HIGH_BYTE = D9, CRC_LOW_BYTE = 88 (Long Bed, No Onboard Scales / CCD). Use the CRC pair that matches your bed length and scales / CCD option.",
+                "targets": [
+                  {
+                    "mask": "xx*x xx--",
+                    "community_hex": "D",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxx* xx--",
+                    "community_hex": "9",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx *x--",
+                    "community_hex": "8",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx x*--",
+                    "community_hex": "8",
+                    "type": "discrete"
+                  }
+                ]
+              }
+            ],
+            "recipe_version": "1.1"
+          },
+          {
+            "file": "f150/glare_free_matrix_high_beams_adaptive_driving_beam_2021_2023_long_bed_scales.acwrecipe",
+            "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
+            "raw_community_title": "Glare Free Menu (replaces Auto High Beam in APIM)",
+            "category": "Lighting",
+            "platform": "F-150",
+            "model_years": "2021-2023",
+            "trim": "Long Bed with Onboard Scales / CCD",
+            "validated": false,
+            "status": "untested",
+            "source_sheet": "2021-2026 F150.xlsx",
+            "notes": "APPLY WITH CAUTION. Enables Glare-Free / Adaptive Driving Beam high beams on the gas F-150 and replaces the Auto High Beam option in the APIM menu. Reset the APIM in FORScan after making these changes. Expected to apply to 2021-2023 trucks only (not 2024+, where the HCM layout has no High Beam Handling or CRC bytes at these addresses). Forum reports note that Ford module updates can cause issues such as unsmooth dynamic bending after enabling this mod. All three HCM steps (734-01-01, 734-01-02, 734-01-04) must be entered as exact values; AsBuiltPro's built-in 734-11-01 CRC calculator only covers the NL1B HCM (Lightning / Mustang S650), so use the 734-01-04 CRC pair for your bed length and scales / CCD option - this file is for: Long Bed with Onboard Scales / CCD. Ensure no checksum DTCs are set for the HCM afterwards.",
+            "steps": [
+              {
+                "module": "APIM",
+                "address": "7D0-09-01",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "community_hex": "1",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "Auto High Beam Control Function (AHBCF)",
+                        "target_state": "AHBCF Disabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "APIM",
+                "address": "7D0-09-03",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "C",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Auto High Beam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      },
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "Auto High Beam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPMA",
+                "address": "706-01-01",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "9",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                        "target_state": "MFCHB GFHB_ADB",
+                        "state_aliases": [
+                          "MFCHB GFHB"
+                        ]
+                      },
+                      {
+                        "bit": 2,
+                        "action": 0,
+                        "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                        "target_state": "MFCHB GFHB_ADB",
+                        "state_aliases": [
+                          "MFCHB GFHB"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "SCCM",
+                "address": "724-04-01",
+                "targets": [
+                  {
+                    "mask": "xxx* xxxx xx--",
+                    "community_hex": "4",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      },
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 0,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-01-01",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "8",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Adaptive Head Lamps Control Function (AHLCF)",
+                        "target_state": "AHLCF enabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-10-01",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "3",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 1,
+                        "feature_name": "AutoHighBeam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "AutoHighBeam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-01",
+                "notes": "Highbeam Ramping = 01 (available). Enter the exact byte value 01.",
+                "targets": [
+                  {
+                    "mask": "xxxx xx*x xx--",
+                    "community_hex": "0",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "1",
+                    "type": "discrete"
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-02",
+                "notes": "High Beam Handling = 03 (Adaptive Driving Beam/Dynamic Bending Combined Hardware). Enter the exact nibble value 3.",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "community_hex": "3",
+                    "type": "discrete"
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-04",
+                "notes": "CRC_HIGH_BYTE = DC, CRC_LOW_BYTE = 17 (Long Bed with Onboard Scales / CCD). Use the CRC pair that matches your bed length and scales / CCD option.",
+                "targets": [
+                  {
+                    "mask": "xx*x xx--",
+                    "community_hex": "D",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxx* xx--",
+                    "community_hex": "C",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx *x--",
+                    "community_hex": "1",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx x*--",
+                    "community_hex": "7",
+                    "type": "discrete"
+                  }
+                ]
+              }
+            ],
+            "recipe_version": "1.1"
+          },
+          {
+            "file": "f150/glare_free_matrix_high_beams_adaptive_driving_beam_2021_2023_short_bed.acwrecipe",
+            "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
+            "raw_community_title": "Glare Free Menu (replaces Auto High Beam in APIM)",
+            "category": "Lighting",
+            "platform": "F-150",
+            "model_years": "2021-2023",
+            "trim": "Short Bed, No Onboard Scales / CCD",
+            "validated": false,
+            "status": "untested",
+            "source_sheet": "2021-2026 F150.xlsx",
+            "notes": "APPLY WITH CAUTION. Enables Glare-Free / Adaptive Driving Beam high beams on the gas F-150 and replaces the Auto High Beam option in the APIM menu. Reset the APIM in FORScan after making these changes. Expected to apply to 2021-2023 trucks only (not 2024+, where the HCM layout has no High Beam Handling or CRC bytes at these addresses). Forum reports note that Ford module updates can cause issues such as unsmooth dynamic bending after enabling this mod. All three HCM steps (734-01-01, 734-01-02, 734-01-04) must be entered as exact values; AsBuiltPro's built-in 734-11-01 CRC calculator only covers the NL1B HCM (Lightning / Mustang S650), so use the 734-01-04 CRC pair for your bed length and scales / CCD option - this file is for: Short Bed, No Onboard Scales / CCD. Ensure no checksum DTCs are set for the HCM afterwards.",
+            "steps": [
+              {
+                "module": "APIM",
+                "address": "7D0-09-01",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "community_hex": "1",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "Auto High Beam Control Function (AHBCF)",
+                        "target_state": "AHBCF Disabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "APIM",
+                "address": "7D0-09-03",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "C",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Auto High Beam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      },
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "Auto High Beam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPMA",
+                "address": "706-01-01",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "9",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                        "target_state": "MFCHB GFHB_ADB",
+                        "state_aliases": [
+                          "MFCHB GFHB"
+                        ]
+                      },
+                      {
+                        "bit": 2,
+                        "action": 0,
+                        "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                        "target_state": "MFCHB GFHB_ADB",
+                        "state_aliases": [
+                          "MFCHB GFHB"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "SCCM",
+                "address": "724-04-01",
+                "targets": [
+                  {
+                    "mask": "xxx* xxxx xx--",
+                    "community_hex": "4",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      },
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 0,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-01-01",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "8",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Adaptive Head Lamps Control Function (AHLCF)",
+                        "target_state": "AHLCF enabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-10-01",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "3",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 1,
+                        "feature_name": "AutoHighBeam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "AutoHighBeam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-01",
+                "notes": "Highbeam Ramping = 01 (available). Enter the exact byte value 01.",
+                "targets": [
+                  {
+                    "mask": "xxxx xx*x xx--",
+                    "community_hex": "0",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "1",
+                    "type": "discrete"
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-02",
+                "notes": "High Beam Handling = 03 (Adaptive Driving Beam/Dynamic Bending Combined Hardware). Enter the exact nibble value 3.",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "community_hex": "3",
+                    "type": "discrete"
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-04",
+                "notes": "CRC_HIGH_BYTE = 53, CRC_LOW_BYTE = 4E (Short Bed, No Onboard Scales / CCD). Use the CRC pair that matches your bed length and scales / CCD option.",
+                "targets": [
+                  {
+                    "mask": "xx*x xx--",
+                    "community_hex": "5",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxx* xx--",
+                    "community_hex": "3",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx *x--",
+                    "community_hex": "4",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx x*--",
+                    "community_hex": "E",
+                    "type": "discrete"
+                  }
+                ]
+              }
+            ],
+            "recipe_version": "1.1"
+          },
+          {
+            "file": "f150/glare_free_matrix_high_beams_adaptive_driving_beam_2021_2023_short_bed_scales_raptor.acwrecipe",
+            "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
+            "raw_community_title": "Glare Free Menu (replaces Auto High Beam in APIM)",
+            "category": "Lighting",
+            "platform": "F-150",
+            "model_years": "2021-2023",
+            "trim": "Short Bed with Onboard Scales / CCD, or Raptor",
+            "validated": false,
+            "status": "untested",
+            "source_sheet": "2021-2026 F150.xlsx",
+            "notes": "APPLY WITH CAUTION. Enables Glare-Free / Adaptive Driving Beam high beams on the gas F-150 and replaces the Auto High Beam option in the APIM menu. Reset the APIM in FORScan after making these changes. Expected to apply to 2021-2023 trucks only (not 2024+, where the HCM layout has no High Beam Handling or CRC bytes at these addresses). Forum reports note that Ford module updates can cause issues such as unsmooth dynamic bending after enabling this mod. All three HCM steps (734-01-01, 734-01-02, 734-01-04) must be entered as exact values; AsBuiltPro's built-in 734-11-01 CRC calculator only covers the NL1B HCM (Lightning / Mustang S650), so use the 734-01-04 CRC pair for your bed length and scales / CCD option - this file is for: Short Bed with Onboard Scales / CCD, or Raptor. Ensure no checksum DTCs are set for the HCM afterwards.",
+            "steps": [
+              {
+                "module": "APIM",
+                "address": "7D0-09-01",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "community_hex": "1",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "Auto High Beam Control Function (AHBCF)",
+                        "target_state": "AHBCF Disabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "APIM",
+                "address": "7D0-09-03",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "C",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Auto High Beam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      },
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "Auto High Beam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPMA",
+                "address": "706-01-01",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "9",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                        "target_state": "MFCHB GFHB_ADB",
+                        "state_aliases": [
+                          "MFCHB GFHB"
+                        ]
+                      },
+                      {
+                        "bit": 2,
+                        "action": 0,
+                        "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                        "target_state": "MFCHB GFHB_ADB",
+                        "state_aliases": [
+                          "MFCHB GFHB"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "SCCM",
+                "address": "724-04-01",
+                "targets": [
+                  {
+                    "mask": "xxx* xxxx xx--",
+                    "community_hex": "4",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 2,
+                        "action": 1,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      },
+                      {
+                        "bit": 1,
+                        "action": 0,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 0,
+                        "feature_name": "AHB_Feature (AHBF)",
+                        "target_state": "AHBF ADB"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-01-01",
+                "targets": [
+                  {
+                    "mask": "xx*x xxxx xx--",
+                    "community_hex": "8",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 3,
+                        "action": 1,
+                        "feature_name": "Adaptive Head Lamps Control Function (AHLCF)",
+                        "target_state": "AHLCF enabled"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "IPC",
+                "address": "720-10-01",
+                "targets": [
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "3",
+                    "type": "discrete",
+                    "bits": [
+                      {
+                        "bit": 1,
+                        "action": 1,
+                        "feature_name": "AutoHighBeam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      },
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "AutoHighBeam Menu (AHBM)",
+                        "target_state": "AHBM Adaptive Driving Beams"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-01",
+                "notes": "Highbeam Ramping = 01 (available). Enter the exact byte value 01.",
+                "targets": [
+                  {
+                    "mask": "xxxx xx*x xx--",
+                    "community_hex": "0",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx xxx* xx--",
+                    "community_hex": "1",
+                    "type": "discrete"
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-02",
+                "notes": "High Beam Handling = 03 (Adaptive Driving Beam/Dynamic Bending Combined Hardware). Enter the exact nibble value 3.",
+                "targets": [
+                  {
+                    "mask": "x*xx xxxx xx--",
+                    "community_hex": "3",
+                    "type": "discrete"
+                  }
+                ]
+              },
+              {
+                "module": "HCM",
+                "address": "734-01-04",
+                "notes": "CRC_HIGH_BYTE = 56, CRC_LOW_BYTE = D1 (Short Bed with Onboard Scales / CCD, or Raptor). Use the CRC pair that matches your bed length and scales / CCD option.",
+                "targets": [
+                  {
+                    "mask": "xx*x xx--",
+                    "community_hex": "5",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxx* xx--",
+                    "community_hex": "6",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx *x--",
+                    "community_hex": "D",
+                    "type": "discrete"
+                  },
+                  {
+                    "mask": "xxxx x*--",
+                    "community_hex": "1",
+                    "type": "discrete"
+                  }
+                ]
+              }
+            ],
+            "recipe_version": "1.1"
+          }
+        ],
         "F-150 Lightning": [
           {
             "file": "f150_lightning/glare_free_matrix_high_beams_adaptive_driving_beam_2022_2023.acwrecipe",
@@ -22894,6 +23784,894 @@
                   ]
                 }
               ]
+            }
+          ]
+        }
+      ],
+      "recipe_version": "1.1"
+    },
+    {
+      "file": "f150/glare_free_matrix_high_beams_adaptive_driving_beam_2021_2023_long_bed.acwrecipe",
+      "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
+      "raw_community_title": "Glare Free Menu (replaces Auto High Beam in APIM)",
+      "category": "Lighting",
+      "platform": "F-150",
+      "model_years": "2021-2023",
+      "trim": "Long Bed, No Onboard Scales / CCD",
+      "validated": false,
+      "status": "untested",
+      "source_sheet": "2021-2026 F150.xlsx",
+      "notes": "APPLY WITH CAUTION. Enables Glare-Free / Adaptive Driving Beam high beams on the gas F-150 and replaces the Auto High Beam option in the APIM menu. Reset the APIM in FORScan after making these changes. Expected to apply to 2021-2023 trucks only (not 2024+, where the HCM layout has no High Beam Handling or CRC bytes at these addresses). Forum reports note that Ford module updates can cause issues such as unsmooth dynamic bending after enabling this mod. All three HCM steps (734-01-01, 734-01-02, 734-01-04) must be entered as exact values; AsBuiltPro's built-in 734-11-01 CRC calculator only covers the NL1B HCM (Lightning / Mustang S650), so use the 734-01-04 CRC pair for your bed length and scales / CCD option - this file is for: Long Bed, No Onboard Scales / CCD. Ensure no checksum DTCs are set for the HCM afterwards.",
+      "steps": [
+        {
+          "module": "APIM",
+          "address": "7D0-09-01",
+          "targets": [
+            {
+              "mask": "x*xx xxxx xx--",
+              "community_hex": "1",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "Auto High Beam Control Function (AHBCF)",
+                  "target_state": "AHBCF Disabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "APIM",
+          "address": "7D0-09-03",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "C",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Auto High Beam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                },
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "Auto High Beam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPMA",
+          "address": "706-01-01",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "9",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                  "target_state": "MFCHB GFHB_ADB",
+                  "state_aliases": [
+                    "MFCHB GFHB"
+                  ]
+                },
+                {
+                  "bit": 2,
+                  "action": 0,
+                  "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                  "target_state": "MFCHB GFHB_ADB",
+                  "state_aliases": [
+                    "MFCHB GFHB"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "SCCM",
+          "address": "724-04-01",
+          "targets": [
+            {
+              "mask": "xxx* xxxx xx--",
+              "community_hex": "4",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                },
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                },
+                {
+                  "bit": 0,
+                  "action": 0,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-01-01",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "8",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Adaptive Head Lamps Control Function (AHLCF)",
+                  "target_state": "AHLCF enabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-10-01",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "3",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 1,
+                  "feature_name": "AutoHighBeam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                },
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "AutoHighBeam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-01",
+          "notes": "Highbeam Ramping = 01 (available). Enter the exact byte value 01.",
+          "targets": [
+            {
+              "mask": "xxxx xx*x xx--",
+              "community_hex": "0",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "1",
+              "type": "discrete"
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-02",
+          "notes": "High Beam Handling = 03 (Adaptive Driving Beam/Dynamic Bending Combined Hardware). Enter the exact nibble value 3.",
+          "targets": [
+            {
+              "mask": "x*xx xxxx xx--",
+              "community_hex": "3",
+              "type": "discrete"
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-04",
+          "notes": "CRC_HIGH_BYTE = D9, CRC_LOW_BYTE = 88 (Long Bed, No Onboard Scales / CCD). Use the CRC pair that matches your bed length and scales / CCD option.",
+          "targets": [
+            {
+              "mask": "xx*x xx--",
+              "community_hex": "D",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxx* xx--",
+              "community_hex": "9",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx *x--",
+              "community_hex": "8",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx x*--",
+              "community_hex": "8",
+              "type": "discrete"
+            }
+          ]
+        }
+      ],
+      "recipe_version": "1.1"
+    },
+    {
+      "file": "f150/glare_free_matrix_high_beams_adaptive_driving_beam_2021_2023_long_bed_scales.acwrecipe",
+      "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
+      "raw_community_title": "Glare Free Menu (replaces Auto High Beam in APIM)",
+      "category": "Lighting",
+      "platform": "F-150",
+      "model_years": "2021-2023",
+      "trim": "Long Bed with Onboard Scales / CCD",
+      "validated": false,
+      "status": "untested",
+      "source_sheet": "2021-2026 F150.xlsx",
+      "notes": "APPLY WITH CAUTION. Enables Glare-Free / Adaptive Driving Beam high beams on the gas F-150 and replaces the Auto High Beam option in the APIM menu. Reset the APIM in FORScan after making these changes. Expected to apply to 2021-2023 trucks only (not 2024+, where the HCM layout has no High Beam Handling or CRC bytes at these addresses). Forum reports note that Ford module updates can cause issues such as unsmooth dynamic bending after enabling this mod. All three HCM steps (734-01-01, 734-01-02, 734-01-04) must be entered as exact values; AsBuiltPro's built-in 734-11-01 CRC calculator only covers the NL1B HCM (Lightning / Mustang S650), so use the 734-01-04 CRC pair for your bed length and scales / CCD option - this file is for: Long Bed with Onboard Scales / CCD. Ensure no checksum DTCs are set for the HCM afterwards.",
+      "steps": [
+        {
+          "module": "APIM",
+          "address": "7D0-09-01",
+          "targets": [
+            {
+              "mask": "x*xx xxxx xx--",
+              "community_hex": "1",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "Auto High Beam Control Function (AHBCF)",
+                  "target_state": "AHBCF Disabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "APIM",
+          "address": "7D0-09-03",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "C",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Auto High Beam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                },
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "Auto High Beam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPMA",
+          "address": "706-01-01",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "9",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                  "target_state": "MFCHB GFHB_ADB",
+                  "state_aliases": [
+                    "MFCHB GFHB"
+                  ]
+                },
+                {
+                  "bit": 2,
+                  "action": 0,
+                  "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                  "target_state": "MFCHB GFHB_ADB",
+                  "state_aliases": [
+                    "MFCHB GFHB"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "SCCM",
+          "address": "724-04-01",
+          "targets": [
+            {
+              "mask": "xxx* xxxx xx--",
+              "community_hex": "4",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                },
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                },
+                {
+                  "bit": 0,
+                  "action": 0,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-01-01",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "8",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Adaptive Head Lamps Control Function (AHLCF)",
+                  "target_state": "AHLCF enabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-10-01",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "3",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 1,
+                  "feature_name": "AutoHighBeam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                },
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "AutoHighBeam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-01",
+          "notes": "Highbeam Ramping = 01 (available). Enter the exact byte value 01.",
+          "targets": [
+            {
+              "mask": "xxxx xx*x xx--",
+              "community_hex": "0",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "1",
+              "type": "discrete"
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-02",
+          "notes": "High Beam Handling = 03 (Adaptive Driving Beam/Dynamic Bending Combined Hardware). Enter the exact nibble value 3.",
+          "targets": [
+            {
+              "mask": "x*xx xxxx xx--",
+              "community_hex": "3",
+              "type": "discrete"
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-04",
+          "notes": "CRC_HIGH_BYTE = DC, CRC_LOW_BYTE = 17 (Long Bed with Onboard Scales / CCD). Use the CRC pair that matches your bed length and scales / CCD option.",
+          "targets": [
+            {
+              "mask": "xx*x xx--",
+              "community_hex": "D",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxx* xx--",
+              "community_hex": "C",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx *x--",
+              "community_hex": "1",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx x*--",
+              "community_hex": "7",
+              "type": "discrete"
+            }
+          ]
+        }
+      ],
+      "recipe_version": "1.1"
+    },
+    {
+      "file": "f150/glare_free_matrix_high_beams_adaptive_driving_beam_2021_2023_short_bed.acwrecipe",
+      "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
+      "raw_community_title": "Glare Free Menu (replaces Auto High Beam in APIM)",
+      "category": "Lighting",
+      "platform": "F-150",
+      "model_years": "2021-2023",
+      "trim": "Short Bed, No Onboard Scales / CCD",
+      "validated": false,
+      "status": "untested",
+      "source_sheet": "2021-2026 F150.xlsx",
+      "notes": "APPLY WITH CAUTION. Enables Glare-Free / Adaptive Driving Beam high beams on the gas F-150 and replaces the Auto High Beam option in the APIM menu. Reset the APIM in FORScan after making these changes. Expected to apply to 2021-2023 trucks only (not 2024+, where the HCM layout has no High Beam Handling or CRC bytes at these addresses). Forum reports note that Ford module updates can cause issues such as unsmooth dynamic bending after enabling this mod. All three HCM steps (734-01-01, 734-01-02, 734-01-04) must be entered as exact values; AsBuiltPro's built-in 734-11-01 CRC calculator only covers the NL1B HCM (Lightning / Mustang S650), so use the 734-01-04 CRC pair for your bed length and scales / CCD option - this file is for: Short Bed, No Onboard Scales / CCD. Ensure no checksum DTCs are set for the HCM afterwards.",
+      "steps": [
+        {
+          "module": "APIM",
+          "address": "7D0-09-01",
+          "targets": [
+            {
+              "mask": "x*xx xxxx xx--",
+              "community_hex": "1",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "Auto High Beam Control Function (AHBCF)",
+                  "target_state": "AHBCF Disabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "APIM",
+          "address": "7D0-09-03",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "C",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Auto High Beam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                },
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "Auto High Beam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPMA",
+          "address": "706-01-01",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "9",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                  "target_state": "MFCHB GFHB_ADB",
+                  "state_aliases": [
+                    "MFCHB GFHB"
+                  ]
+                },
+                {
+                  "bit": 2,
+                  "action": 0,
+                  "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                  "target_state": "MFCHB GFHB_ADB",
+                  "state_aliases": [
+                    "MFCHB GFHB"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "SCCM",
+          "address": "724-04-01",
+          "targets": [
+            {
+              "mask": "xxx* xxxx xx--",
+              "community_hex": "4",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                },
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                },
+                {
+                  "bit": 0,
+                  "action": 0,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-01-01",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "8",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Adaptive Head Lamps Control Function (AHLCF)",
+                  "target_state": "AHLCF enabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-10-01",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "3",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 1,
+                  "feature_name": "AutoHighBeam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                },
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "AutoHighBeam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-01",
+          "notes": "Highbeam Ramping = 01 (available). Enter the exact byte value 01.",
+          "targets": [
+            {
+              "mask": "xxxx xx*x xx--",
+              "community_hex": "0",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "1",
+              "type": "discrete"
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-02",
+          "notes": "High Beam Handling = 03 (Adaptive Driving Beam/Dynamic Bending Combined Hardware). Enter the exact nibble value 3.",
+          "targets": [
+            {
+              "mask": "x*xx xxxx xx--",
+              "community_hex": "3",
+              "type": "discrete"
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-04",
+          "notes": "CRC_HIGH_BYTE = 53, CRC_LOW_BYTE = 4E (Short Bed, No Onboard Scales / CCD). Use the CRC pair that matches your bed length and scales / CCD option.",
+          "targets": [
+            {
+              "mask": "xx*x xx--",
+              "community_hex": "5",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxx* xx--",
+              "community_hex": "3",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx *x--",
+              "community_hex": "4",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx x*--",
+              "community_hex": "E",
+              "type": "discrete"
+            }
+          ]
+        }
+      ],
+      "recipe_version": "1.1"
+    },
+    {
+      "file": "f150/glare_free_matrix_high_beams_adaptive_driving_beam_2021_2023_short_bed_scales_raptor.acwrecipe",
+      "title": "Glare-Free Matrix High Beams (Adaptive Driving Beam)",
+      "raw_community_title": "Glare Free Menu (replaces Auto High Beam in APIM)",
+      "category": "Lighting",
+      "platform": "F-150",
+      "model_years": "2021-2023",
+      "trim": "Short Bed with Onboard Scales / CCD, or Raptor",
+      "validated": false,
+      "status": "untested",
+      "source_sheet": "2021-2026 F150.xlsx",
+      "notes": "APPLY WITH CAUTION. Enables Glare-Free / Adaptive Driving Beam high beams on the gas F-150 and replaces the Auto High Beam option in the APIM menu. Reset the APIM in FORScan after making these changes. Expected to apply to 2021-2023 trucks only (not 2024+, where the HCM layout has no High Beam Handling or CRC bytes at these addresses). Forum reports note that Ford module updates can cause issues such as unsmooth dynamic bending after enabling this mod. All three HCM steps (734-01-01, 734-01-02, 734-01-04) must be entered as exact values; AsBuiltPro's built-in 734-11-01 CRC calculator only covers the NL1B HCM (Lightning / Mustang S650), so use the 734-01-04 CRC pair for your bed length and scales / CCD option - this file is for: Short Bed with Onboard Scales / CCD, or Raptor. Ensure no checksum DTCs are set for the HCM afterwards.",
+      "steps": [
+        {
+          "module": "APIM",
+          "address": "7D0-09-01",
+          "targets": [
+            {
+              "mask": "x*xx xxxx xx--",
+              "community_hex": "1",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "Auto High Beam Control Function (AHBCF)",
+                  "target_state": "AHBCF Disabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "APIM",
+          "address": "7D0-09-03",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "C",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Auto High Beam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                },
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "Auto High Beam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPMA",
+          "address": "706-01-01",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "9",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                  "target_state": "MFCHB GFHB_ADB",
+                  "state_aliases": [
+                    "MFCHB GFHB"
+                  ]
+                },
+                {
+                  "bit": 2,
+                  "action": 0,
+                  "feature_name": "ModuleFeatureCfg_HighBeam (MFCHB)",
+                  "target_state": "MFCHB GFHB_ADB",
+                  "state_aliases": [
+                    "MFCHB GFHB"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "SCCM",
+          "address": "724-04-01",
+          "targets": [
+            {
+              "mask": "xxx* xxxx xx--",
+              "community_hex": "4",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 2,
+                  "action": 1,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                },
+                {
+                  "bit": 1,
+                  "action": 0,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                },
+                {
+                  "bit": 0,
+                  "action": 0,
+                  "feature_name": "AHB_Feature (AHBF)",
+                  "target_state": "AHBF ADB"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-01-01",
+          "targets": [
+            {
+              "mask": "xx*x xxxx xx--",
+              "community_hex": "8",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 3,
+                  "action": 1,
+                  "feature_name": "Adaptive Head Lamps Control Function (AHLCF)",
+                  "target_state": "AHLCF enabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "IPC",
+          "address": "720-10-01",
+          "targets": [
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "3",
+              "type": "discrete",
+              "bits": [
+                {
+                  "bit": 1,
+                  "action": 1,
+                  "feature_name": "AutoHighBeam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                },
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "AutoHighBeam Menu (AHBM)",
+                  "target_state": "AHBM Adaptive Driving Beams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-01",
+          "notes": "Highbeam Ramping = 01 (available). Enter the exact byte value 01.",
+          "targets": [
+            {
+              "mask": "xxxx xx*x xx--",
+              "community_hex": "0",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx xxx* xx--",
+              "community_hex": "1",
+              "type": "discrete"
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-02",
+          "notes": "High Beam Handling = 03 (Adaptive Driving Beam/Dynamic Bending Combined Hardware). Enter the exact nibble value 3.",
+          "targets": [
+            {
+              "mask": "x*xx xxxx xx--",
+              "community_hex": "3",
+              "type": "discrete"
+            }
+          ]
+        },
+        {
+          "module": "HCM",
+          "address": "734-01-04",
+          "notes": "CRC_HIGH_BYTE = 56, CRC_LOW_BYTE = D1 (Short Bed with Onboard Scales / CCD, or Raptor). Use the CRC pair that matches your bed length and scales / CCD option.",
+          "targets": [
+            {
+              "mask": "xx*x xx--",
+              "community_hex": "5",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxx* xx--",
+              "community_hex": "6",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx *x--",
+              "community_hex": "D",
+              "type": "discrete"
+            },
+            {
+              "mask": "xxxx x*--",
+              "community_hex": "1",
+              "type": "discrete"
             }
           ]
         }
