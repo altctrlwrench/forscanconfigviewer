@@ -111,16 +111,15 @@ steps:
   - mask: xxxx x*xx xx--
     community_hex: '2'
     type: discrete
-    # Bit positions preserved for future AsBuiltPro HCM CRC calculator support:
-    # bits:
-    # - bit: 1
-    #   action: 1
-    #   feature_name: Config_AhbFeature (CAF)
-    #   target_state: CAF ADB_GfHB
-    # - bit: 0
-    #   action: 0
-    #   feature_name: Config_AhbFeature (CAF)
-    #   target_state: CAF ADB_GfHB
+    bits:
+    - bit: 1
+      action: 1
+      feature_name: Config_AhbFeature (CAF)
+      target_state: CAF ADB_GfHB
+    - bit: 0
+      action: 0
+      feature_name: Config_AhbFeature (CAF)
+      target_state: CAF ADB_GfHB
 - module: HCM
   address: 734-03-02
   notes: Must be entered as exact nibble values (do NOT use offsets).
@@ -128,24 +127,22 @@ steps:
   - mask: xxxx xxx* xx--
     community_hex: '1'
     type: discrete
-    # Bit positions preserved for future AsBuiltPro HCM CRC calculator support:
-    # bits:
-    # - bit: 0
-    #   action: 1
-    #   feature_name: m2_Zone_Lighting (ZL)
-    #   target_state: ZL Enable
+    bits:
+    - bit: 0
+      action: 1
+      feature_name: m2_Zone_Lighting (ZL)
+      target_state: ZL Enable
   - mask: xxxx xxxx x*--
     community_hex: '1'
     type: discrete
-    # Bit positions preserved for future AsBuiltPro HCM CRC calculator support:
-    # bits:
-    # - bit: 0
-    #   action: 1
-    #   feature_name: m2_ADB_DBL_combine (ADBDBL)
-    #   target_state: ADBDBL ADB/DBL Combined
+    bits:
+    - bit: 0
+      action: 1
+      feature_name: m2_ADB_DBL_combine (ADBDBL)
+      target_state: ADBDBL ADB/DBL Combined
 - module: HCM
   address: 734-11-01
-  notes: Calibration strategy data block (0735 89--)
+  notes: Calibration strategy data block (0735 89--)   Use CRC calculator on As Built Pro.  Bits below saved for leagacy support
   targets:
   - mask: '*xxx xxxx xx--'
     community_hex: '0'
