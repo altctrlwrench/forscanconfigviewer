@@ -15609,7 +15609,6 @@
                     "mask": "xxx* xxxx xx--",
                     "community_hex": "1",
                     "type": "discrete",
-                    "Bit positions preserved for future AsBuiltPro HCM CRC calculator support": null,
                     "bits": [
                       {
                         "bit": 0,
@@ -30985,7 +30984,6 @@
               "mask": "xxx* xxxx xx--",
               "community_hex": "1",
               "type": "discrete",
-              "Bit positions preserved for future AsBuiltPro HCM CRC calculator support": null,
               "bits": [
                 {
                   "bit": 0,
