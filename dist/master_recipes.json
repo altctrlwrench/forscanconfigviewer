@@ -15608,7 +15608,16 @@
                   {
                     "mask": "xxx* xxxx xx--",
                     "community_hex": "1",
-                    "type": "discrete"
+                    "type": "discrete",
+                    "Bit positions preserved for future AsBuiltPro HCM CRC calculator support": null,
+                    "bits": [
+                      {
+                        "bit": 0,
+                        "action": 1,
+                        "feature_name": "m2_SDL_Enable (SDLE)",
+                        "target_state": "SDLE Enable"
+                      }
+                    ]
                   }
                 ]
               }
@@ -30975,7 +30984,16 @@
             {
               "mask": "xxx* xxxx xx--",
               "community_hex": "1",
-              "type": "discrete"
+              "type": "discrete",
+              "Bit positions preserved for future AsBuiltPro HCM CRC calculator support": null,
+              "bits": [
+                {
+                  "bit": 0,
+                  "action": 1,
+                  "feature_name": "m2_SDL_Enable (SDLE)",
+                  "target_state": "SDLE Enable"
+                }
+              ]
             }
           ]
         }
