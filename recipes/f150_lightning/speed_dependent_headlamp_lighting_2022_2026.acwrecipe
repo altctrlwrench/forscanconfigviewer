@@ -34,7 +34,6 @@ steps:
   - mask: xxx* xxxx xx--
     community_hex: '1'
     type: discrete
-    Bit positions preserved for future AsBuiltPro HCM CRC calculator support:
     bits:
     - bit: 0
       action: 1
