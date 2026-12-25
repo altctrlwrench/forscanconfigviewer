@@ -1,0 +1,146 @@
+title: Glare-Free Matrix High Beams (Experimental Probe)
+raw_community_title: Glare-free headlights (S650 / GTD test)
+category: Lighting
+platform: Mustang
+model_years: 2024+
+trim: All
+validated: false
+validation_status: unverified
+verified_by: Unverified — community test recipe (derived from F-150 Lightning NL1B HCM)
+source_sheet: ACW Corpus Research (S650 / GTD vs. 2022-2023 F-150 Lightning)
+notes: >-
+  EXPERIMENTAL / UNVERIFIED. No factory S650 or GTD Mustang in the corpus (US, EU,
+  AU/NZ) ships with Glare-Free / Matrix LED enabled, and S650/GTD use a 19-line
+  LDCMA/LDCMB (6F6/6F7) missing Pixel_* fields (unlike the 36-line Lightning and
+  Kuga Matrix modules). This recipe is a reversible, non-destructive software test
+  only. Always back up HCM (734), IPMA (706), SCCM (724), IPC (720), and APIM (7D0)
+  before writing. Do NOT copy Lightning hex lines or Lightning's 0735 CRC, do NOT
+  enable m2_Zone_Lighting (734-03-02 byte 3), and do NOT modify 6F6/6F7 or 726.
+  Recompute 734-11-01 from your post-change HCM .abt (early 2024 cars with 8003
+  may fault on a computed CRC—restore 8003 or full backup if DTCs appear).
+  Optional Phase 2 tests if Phase 1 produces no effect: 734-03-02 xxxx xxxx x*--
+  to 1 (m2_ADB_DBL_combine) and/or US-only 734-10-01 xxxx xxxx x*-- to 1 (EU
+  region), recomputing 734-11-01 each time.
+steps:
+- module: APIM
+  address: 7D0-09-01
+  mask: x*xx xxxx xx--
+  nibbles:
+  - nibble: 1
+    recommended_hex: '9'
+    community_instruction: Clear bit 1 (-2; B->9 on most S650, 3->1 on base/GTD)
+    bits:
+    - bit: 1
+      action: 0
+      feature_name: Auto High Beam Control Function (AHBCF)
+      target_state: Disabled
+- module: APIM
+  address: 7D0-09-03
+  mask: xx*x xxxx xx--
+  nibbles:
+  - nibble: 2
+    recommended_hex: C
+    community_instruction: Set bits 3:2 to 11 (+8; 4->C for ADB, or 4->8 for GFHB)
+    bits:
+    - bit: 3
+      action: 1
+      feature_name: Auto High Beam Menu (AHBM)
+      target_state: Adaptive Driving Beams
+    - bit: 2
+      action: 1
+      feature_name: Auto High Beam Menu (AHBM)
+      target_state: Adaptive Driving Beams
+- module: IPMA
+  address: 706-01-01
+  mask: xxxx xxx* xx--
+  nibbles:
+  - nibble: 7
+    recommended_hex: B
+    community_instruction: Set bit 3, clear bit 2 (+4; 7->B on S650, 4->8 on GTD; preserves MFCRBA)
+    bits:
+    - bit: 3
+      action: 1
+      feature_name: ModuleFeatureCfg_HighBeam (MFCHB)
+      target_state: GFHB
+    - bit: 2
+      action: 0
+      feature_name: ModuleFeatureCfg_HighBeam (MFCHB)
+      target_state: GFHB
+- module: SCCM
+  address: 724-02-01
+  mask: xxxx **xx xx--
+  nibbles:
+  - nibble: 4
+    recommended_hex: '7'
+    community_instruction: Set byte 2 AHB_Feature bits 4:2 to 100 (68->70 for ADB, or 68->6C for GFHB)
+    bits:
+    - bit: 0
+      action: 1
+      feature_name: AHB_Feature (AHBF)
+      target_state: ADB
+  - nibble: 5
+    recommended_hex: '0'
+    community_instruction: Clear byte 2 bit 3 and bit 2 (68->70 for ADB)
+    bits:
+    - bit: 3
+      action: 0
+      feature_name: AHB_Feature (AHBF)
+      target_state: ADB
+    - bit: 2
+      action: 0
+      feature_name: AHB_Feature (AHBF)
+      target_state: ADB
+- module: IPC
+  address: 720-01-01
+  mask: xx*x xxxx xx--
+  nibbles:
+  - nibble: 2
+    recommended_hex: C
+    community_instruction: Set bit 3 (+8; 4->C on S650, 0->8 on GTD; preserves ASLD)
+    bits:
+    - bit: 3
+      action: 1
+      feature_name: Adaptive Head Lamps Control Function (AHLCF)
+      target_state: Enabled
+- module: IPC
+  address: 720-10-01
+  mask: xxxx xxx* xx--
+  nibbles:
+  - nibble: 7
+    recommended_hex: '3'
+    community_instruction: Set bits 1:0 to 11 (+2; 1->3 for ADB, or 1->2 for GFHB)
+    bits:
+    - bit: 1
+      action: 1
+      feature_name: AutoHighBeam Menu (AHBM)
+      target_state: Adaptive Driving Beams
+    - bit: 0
+      action: 1
+      feature_name: AutoHighBeam Menu (AHBM)
+      target_state: Adaptive Driving Beams
+- module: HCM
+  address: 734-01-02
+  mask: xxxx x*xx xx--
+  nibbles:
+  - nibble: 5
+    recommended_hex: '2'
+    community_instruction: Set bits 1:0 to 10 (exact enum 2; 0->2 on S650, 1->2 on GTD)
+    bits:
+    - bit: 1
+      action: 1
+      feature_name: Config_AhbFeature (CAF)
+      target_state: ADB_GfHB
+    - bit: 0
+      action: 0
+      feature_name: Config_AhbFeature (CAF)
+      target_state: ADB_GfHB
+- module: HCM
+  address: 734-11-01
+  mask: '**** --'
+  community_instruction: >-
+    REQUIRED — DO NOT HARDCODE. Recompute first 4 nibbles from your post-change
+    HCM .abt using the NL1B 25-line CRC-16/CCITT-FALSE calculator (let FORScan
+    compute the trailing 2 checksum nibbles). Example CAF=2-only CRCs: 2024 US
+    DH (6A44)->6C2A, 2025/2026 EU (DFE1)->D98F, 2025/2026 AU/NZ (852E)->8340.
+    Early 2024 cars with 8003 may require restoring 8003 if CRC faults.
+    
