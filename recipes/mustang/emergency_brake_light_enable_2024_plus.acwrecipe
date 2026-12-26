@@ -1,0 +1,48 @@
+title: Emergency Brake Light (EBL) Enable
+raw_community_title: Euro Emergency Brake Light / Hazard Flash on Hard Braking
+category: Lighting
+platform: Mustang
+model_years: 2024+
+trim: All
+source_sheet: 2024 Mustang Darkhorse (public).xlsx
+validated: false
+status: untested
+notes: >-
+  UNVERIFIED — Not yet tested on a US/CA S650 Mustang. Enables Emergency Brake
+  Light (EBL) flags in BCM and ABS. On EU/AU/global Ford vehicles (e.g., 6G
+  Ranger, Transit), BCM 726-38-02 EBLEC=1 is factory-enabled and activates
+  Emergency Stop Signal (flashing brake lights / hazards) during hard/panic
+  braking above ~50 km/h (~31 mph); it does NOT flash the brake lights on normal
+  pedal taps. In the AsBuiltData corpus (11 Mustangs, 2024-2026), all 11 ship
+  with BCM EBLEC=0, while 6 of 11 (1FARP/1FATP) already ship with ABS EBL=2.
+  Always back up original .abt files first, let FORScan recalculate checksums,
+  and clear DTCs after writing. Do NOT confuse this with APIM 7D0-10-03
+  'Automation for Hazard Lights (AHL)', which is for Delivery Assist.
+steps:
+  - module: BCM
+    address: 726-38-02
+    targets:
+      - mask: xxxx xxx* xx--
+        community_hex: '1'
+        type: discrete
+        bits:
+          - bit: 0
+            action: 1
+            feature_name: EmerBrakeLightEnable_Cfg (EBLEC)
+            target_state: EBLEC ENABLE
+  - module: ABS
+    address: 760-03-01
+    targets:
+      - mask: xxxx xxxx x*--
+        community_hex: '2'
+        type: discrete
+        bits:
+          - bit: 0
+            action: 0
+            feature_name: Emergency Brake Light (EBL)
+            target_state: EBL with EBL
+          - bit: 1
+            action: 1
+            feature_name: Emergency Brake Light (EBL)
+            target_state: EBL with EBL
+recipe_version: '1.1'
