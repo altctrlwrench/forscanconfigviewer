@@ -192,9 +192,9 @@ def validate_catalog(recipes_dir="recipes", strict=False):
                 t_type = target.get('type')
 
                 normalized_mask = ' '.join(mask.split()) if isinstance(mask, str) else ''
-                valid_mask = bool(re.fullmatch(r'(?:[xX*]{4} ){1,2}[xX*]{2}--', normalized_mask))
+                valid_mask = bool(re.fullmatch(r'(?:(?:[xX*]{4} ){1,2}[xX*]{2}--|[xX*]{4} --|[xX*]{2}--)', normalized_mask))
                 if not valid_mask:
-                    errors.append(f"{location} invalid mask {mask!r}; use 8 or 12 positions, x/* data positions, and a final -- checksum.")
+                    errors.append(f"{location} invalid mask {mask!r}; use 4, 6, 8, or 12 positions, x/* data positions, and a final -- checksum.")
                 elif normalized_mask.count('*') != 1:
                     warnings.append(f"{location} [legacy-mask] mask {mask!r} has {normalized_mask.count('*')} active nibbles; atomic targets require exactly one. Review the source before changing its meaning.")
                 if t_type not in ('discrete', 'continuous'):

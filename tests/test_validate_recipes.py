@@ -164,7 +164,7 @@ class ValidatorTests(unittest.TestCase):
                 self.assertIn('invalid mask', errors)
 
     def test_short_rows_and_uppercase_untouched_positions_pass(self):
-        for mask in ('*xxx xx--', 'XXX* XXXX XX--'):
+        for mask in ('*x--', '*xxx --', '*xxx xx--', 'XXX* XXXX XX--'):
             with self.subTest(mask=mask):
                 self.target()['mask'] = mask
                 self.assertTrue(self.validate(strict=True)[0])
