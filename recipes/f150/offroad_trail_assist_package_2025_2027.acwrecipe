@@ -8,7 +8,7 @@ source_sheet: 2021-2026 F150.xlsx, 2027 F150.xlsx
 validated: false
 status: experimental
 notes: >-
-  2025-2026 ONLY — 2022-2024 F-150s use an older ABS layout without 760-03-02.
+  2025-2027 ONLY — 2022-2024 F-150s use an older ABS layout without 760-03-02.
   Enables the SYNC Off-Road Menu soft buttons for Trail Control (low-speed
   off-road cruise, which supersedes Hill Descent Control) and Trail Turn Assist
   (inside-rear braking to tighten turning radius on loose surfaces), plus the
