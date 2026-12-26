@@ -1,0 +1,67 @@
+title: All Drive Modes Enable (Eco, Sport, Mud/Ruts, Snow)
+raw_community_title: ForScan mod - enable all drive modes - eco, sport, mud and snow
+category: Towing and Powertrain
+platform: Maverick
+model_years: 2022-2026
+trim: All (AWD; FWD unverified for performance)
+source_sheet: 2023 Maverick.xlsx
+validated: false
+status: untested
+notes: >-
+  Method 2 (All 4 modes active simultaneously). Sets SDM_ABS_Configured=0 so
+  ABS does not gate modes by Suspension ID (760-02-01), then ORs the Eco/Sport
+  (6B) and FX4/Tremor Mud/Snow (1 E1) bits into SDM_Applicable_Modes (1 EB).
+  IMPORTANT: Setting SDM_ABS_Configured=0 does NOT disable ABS brakes — it only
+  disables ABS/traction/stability map switching per drive mode (powertrain and
+  AWD/DLCM still switch). Factory baselines from corpus (7 trucks, 2023-2026):
+  all 5 standard Lariat/XLT (EB and Hybrid) use 760-04-03=0000 0000 6BD9; 2024
+  Tremor (Suspension=5) uses 0000 0001 E150; 2025 Lobo (Suspension=2) uses
+  0000 0001 6BDA (already has nibble 7 bit 0 set — verify behavior on 2025+
+  Lobo before writing). Do NOT hardcode the full 760-04-01 or 760-04-03 lines:
+  2025-2026 trucks use 0203 in 760-04-01 (Rocker/SCCM) vs 0102 on 2023-2024
+  (Push Button/HVAC). Back up ABS .abt first and perform an ABS module reset
+  if needed.
+steps:
+  - module: ABS
+    address: 760-04-01
+    targets:
+      - mask: xxxx xxxx x*--
+        community_hex: '0'
+        type: discrete
+        bits:
+          - bit: 0
+            action: 0
+            feature_name: SDM_ABS_Configured
+            target_state: SDMABSC Disabled
+  - module: ABS
+    address: 760-04-03
+    targets:
+      - mask: xxxx xxx* xx--
+        community_hex: '1'
+        type: discrete
+        bits:
+          - bit: 0
+            action: 1
+            feature_name: SDM_Applicable_Modes
+            target_state: Snow/Slippery Enabled (nibble 7 bit 0; also set on 2025 Lobo)
+      - mask: xxxx xxxx *x--
+        community_hex: 'E'
+        type: discrete
+        bits:
+          - bit: 3
+            action: 1
+            feature_name: SDM_Applicable_Modes
+            target_state: Mud/Ruts Enabled
+      - mask: xxxx xxxx x*--
+        community_hex: 'B'
+        type: discrete
+        bits:
+          - bit: 1
+            action: 1
+            feature_name: SDM_Applicable_Modes
+            target_state: Eco Enabled
+          - bit: 3
+            action: 1
+            feature_name: SDM_Applicable_Modes
+            target_state: Sport Enabled
+recipe_version: '1.1'
