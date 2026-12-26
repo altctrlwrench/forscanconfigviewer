@@ -1,0 +1,118 @@
+title: Hill Descent Control, Trail Control, and Trail Turn Assist Enable
+raw_community_title: Enable Trail Control, Trail Turn Assist, and Off-Road Menu Soft Buttons
+category: Powertrain and Drivetrain
+platform: F-150 Lightning
+model_years: '2025'
+trim: All (2025 only; experimental on EV)
+source_sheet: 2021-2026 F150.xlsx
+validated: false
+status: experimental
+notes: >-
+  2025 ONLY — 2022-2024 Lightnings do not have ABS 760-03-02. Enables the SYNC
+  Off-Road Menu soft buttons for Trail Control (low-speed off-road cruise,
+  which supersedes Hill Descent Control) and Trail Turn Assist (inside-rear
+  braking to tighten turning radius off-road), plus the required IPC flags. No
+  physical dash switch is required if the SYNC Off-Road Menu renders. What to
+  look for after writing: check SYNC for a new Off-Road Menu containing Trail
+  Control and Trail Turn Assist toggles, check IPC for Trail Control / HDC
+  prompts, and scan for ABS or drive-mode DTCs. Because Trail Control and TTA
+  are unproven on Lightning EV firmware, if ABS rejects value 4 or throws
+  faults, fall back to factory-style HDC only instead: ABS 760-03-01 nibble 2 =
+  2 (TC Hill Decent Control only), ABS 760-03-02 nibble 0 = 2 (HdcOn_B_Rq, no
+  TTA), APIM 7D0-09-02 nibble 7 bit 3 = 1 (HDC Enabled), IPC 720-10-01 nibble 1
+  bit 1 = 1 (HDCCF enabled), and leave 7D0-10-02 / 7D0-02-01 / 720-10-01 nibble
+  3 stock. Back up all .abt files first, clear DTCs, and test only on loose
+  off-road surfaces.
+steps:
+  - module: ABS
+    address: 760-03-01
+    targets:
+      - mask: xx*x xxxx xx--
+        community_hex: '4'
+        type: discrete
+        bits:
+          - bit: 1
+            action: 0
+            feature_name: Trail Control (TC)
+            target_state: TC Trail Control (w.Trail Turn Assist)
+          - bit: 2
+            action: 1
+            feature_name: Trail Control (TC)
+            target_state: TC Trail Control (w.Trail Turn Assist)
+  - module: ABS
+    address: 760-03-02
+    targets:
+      - mask: '*xxx --'
+        community_hex: '1'
+        type: discrete
+        bits:
+          - bit: 0
+            action: 1
+            feature_name: Trail Turn Assist (TTA)
+            target_state: TTA With Trail Turn Assist (TTA)
+          - bit: 1
+            action: 0
+            feature_name: HDC Switch Source (HDCSS)
+            target_state: HDCSS Without Hill Descent Switch
+  - module: APIM
+    address: 7D0-02-01
+    targets:
+      - mask: xxx* xxxx xx--
+        community_hex: '7'
+        type: discrete
+        bits:
+          - bit: 0
+            action: 1
+            feature_name: Trail Turn Assist (TTA)
+            target_state: TTA Enabled
+  - module: APIM
+    address: 7D0-10-02
+    targets:
+      - mask: xxxx xx*x xx--
+        community_hex: '4'
+        type: discrete
+        bits:
+          - bit: 2
+            action: 1
+            feature_name: Off Road Menu (ORM)
+            target_state: ORM Series I
+          - bit: 3
+            action: 0
+            feature_name: Off Road Menu (ORM)
+            target_state: ORM Series I
+      - mask: xxxx xxx* xx--
+        community_hex: '5'
+        type: discrete
+        bits:
+          - bit: 0
+            action: 1
+            feature_name: Offroad Menu Trail Control (OMTC)
+            target_state: OMTC Present
+          - bit: 1
+            action: 0
+            feature_name: Offroad Menu Hill Decent Control (OMHDC)
+            target_state: OMHDC Not Present
+          - bit: 2
+            action: 1
+            feature_name: Offroad Menu Trail Turn Assist (OMTTA)
+            target_state: OMTTA Present
+  - module: IPC
+    address: 720-10-01
+    targets:
+      - mask: x*xx xxxx xx--
+        community_hex: 'B'
+        type: discrete
+        bits:
+          - bit: 1
+            action: 1
+            feature_name: HDC Control Function (HDCCF)
+            target_state: HDCCF enabled
+      - mask: xxx* xxxx xx--
+        community_hex: 'C'
+        type: discrete
+        bits:
+          - bit: 2
+            action: 1
+            feature_name: Trail Control (TC)
+            target_state: TC enabled
+recipe_version: '1.1'
