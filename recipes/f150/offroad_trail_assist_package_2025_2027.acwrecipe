@@ -2,9 +2,9 @@ title: Hill Descent Control, Trail Control, and Trail Turn Assist Enable
 raw_community_title: Enable Trail Control, Trail Turn Assist, and Off-Road Menu Soft Buttons
 category: Powertrain and Drivetrain
 platform: F-150
-model_years: 2025-2026
+model_years: 2025-2027
 trim: Non-Tremor / Non-Raptor (4WD; without factory Trail Control)
-source_sheet: 2021-2026 F150.xlsx
+source_sheet: 2021-2026 F150.xlsx, 2027 F150.xlsx
 validated: false
 status: experimental
 notes: >-
